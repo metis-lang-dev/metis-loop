@@ -45,7 +45,7 @@ test("an empty dir: the reads answer what the py CLI answers, and make nothing",
 	assert.deepEqual(ws.traces(r), py(r, "traces"));
 	assert.deepEqual(ws.events(0, r), []);
 	assert.deepEqual(ws.cost(r), py(r, "cost"));
-	assert.deepEqual(ws.loops(r), { pi: null, backend: null });
+	assert.deepEqual(ws.loops(r), { pi: null, backend: null, claude: null });
 	assert.equal(ws.context(undefined, r), py(r, "context").context);
 	assert.deepEqual(readdirSync(r), [], "not even .metis/");
 });
