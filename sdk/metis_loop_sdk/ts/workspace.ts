@@ -23,9 +23,9 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-export type Who = "backend" | "pi" | "judge" | "world";
+export type Who = "backend" | "pi" | "judge" | "world" | "claude"; // claude: Claude Code through the metis plugin (metispy c8af5fb)
 export type Status = "open" | "taken" | "ruled";
-export type LockKind = "pi" | "backend";
+export type LockKind = "pi" | "backend" | "claude";
 /** The .metis/ layout (metis.catalog.workspace LAYOUT): each path relative to .metis/, {id}/{run}/{kind} to fill. */
 export type Layout = {
 	format: string;
@@ -232,7 +232,7 @@ export function cost(r?: string): Cost {
 }
 
 /** {pi, backend}: each lock or null; alive false when its pid is gone (stale: the next lock takes it over). */
-export function loops(r?: string): { pi: Lock | null; backend: Lock | null } {
+export function loops(r?: string): { pi: Lock | null; backend: Lock | null; claude: Lock | null } {
 	return cli(["loops"], undefined, r);
 }
 
