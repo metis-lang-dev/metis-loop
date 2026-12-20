@@ -170,7 +170,7 @@ agent with the judge writes the pack directly, the paid loop takes the non-obvio
 narration is kept as a record of kind confusion (the mark, the narration, the person's
 words); its triage runs on the words, and a disagreement with the LAW goes to the human
 gate before any pack. A disagreement with the NARRATION is the narrator's vocabulary to
-improve, not law. The loop's cycle (skills/metis-loop/SKILL.md step 1) and the language
+improve, not law. The loop's cycle (the metis plugin's metis-loop skill, step 1: metis-agent plugin/skills/metis-loop/SKILL.md) and the language
 retrieval (docs/LANGUAGE-RAG.md) serve the structural kind only.
 
 ## The run on ALFWorld (world-alfworld step 2, redefined)

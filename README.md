@@ -64,8 +64,9 @@ compatibility shims re-exporting `metis.loop.*`.
 **The spec lives in ONE file: [docs/SPEC.md](docs/SPEC.md)** — the
 kernel-as-REPL architecture, the verbs, extension vs revision, the
 consistency ladder, transports, the debug sidecar, and the
-invariants. Built: the REPL + CLI, the Claude Code plugin
-(`skills/metis-loop`), and the web Loop Console.
+invariants. Built: the REPL + CLI and the web Loop Console. The Claude
+Code seat is the `metis` plugin's `metis-loop` skill in metis-agent
+(`plugin/skills/metis-loop`).
 
 **Experiments live in metis-catalog.** The loop's concluded experiments
 (the RDDL shelf, bridge-torch, wolf-goat-cabbage, hanoi, the port-plugin

@@ -55,7 +55,7 @@ NO semantics:
 | wrapper | binding |
 | --- | --- |
 | CLI (`metis-loop`, bare) | the standing web backend itself; the shell is `metis`, the old batch verbs merged into the REPL's gate/formalize/replay |
-| Claude Code plugin (`skills/metis-loop`) | the session drives the REPL; it is the formalizer seat |
+| Claude Code plugin (metis-agent `plugin/skills/metis-loop`) | the session drives the REPL; it is the formalizer seat |
 | web console (the Loop Console artifact) | db documents in/out; a loop session executes |
 | editor panels (later) | the JSON wire |
 | the loop bus (kernel: metis.loop.bus/.node; shims `loop.bus`/`loop.node`) | N `metis --json` interpreters message-passing through a dict-as-blackboard (§10 tier 2, REPL-scale) |
@@ -202,7 +202,8 @@ scene (verified: meadow, IR PARITY + marginal equality at 1e-12).
 - REPL kernel + CLI: BUILT (this repo) — and since the surprise /
   refinement verbs (:sink/:record/:mine/:replay) landed, the REPL alone
   IS the loop on its [llm] endpoint: no plugin and no console required.
-- Claude Code plugin: BUILT (skills/metis-loop) — OPTIONAL; a
+- Claude Code plugin: BUILT (now the metis plugin, metis-agent
+  plugin/skills/metis-loop) — OPTIONAL; a
   conversational seat over the same wire, never a dependency.
 - Web console: A REPL WRAPPER (2026-09-29). The page follows the
   REPL verb by verb — :record (scene) / :replay (trace &

@@ -51,14 +51,14 @@ The section is capped at about 2 KB. Lexical, no model, no embeddings: the predi
 | refusal | today | with layer 2 |
 |---|---|---|
 | the LINK refuses a token at a position (a parse error, a stray line, an undeclared name) | the error line | the error line, then the spec paragraph that governs the construct (spec 00 §2 grammar or §3 inference, mapped from the error's token class by a fixed table in the loop), then the nearest well-formed rule from the same unit (layer 1's scoring on the refused text's predicates) |
-| a LINT row refuses (L1–L12) | the row | the row, then its paragraph from the pattern catalogue (skills/metis-loop/patterns/CHECKS.md, the same text the judge already quotes for the ruling) |
+| a LINT row refuses (L1–L12) | the row | the row, then its paragraph from the pattern catalogue (pi/policy/skills/patterns/CHECKS.md, the same text the judge already quotes for the ruling) |
 | the GATE refuses (a golden moved, a case failed) | the fired diff | the fired diff, then the golden's case text (the `#init`/`expect` lines) so the model sees what it broke |
 
 The second try is then an EDIT of a rule it can see, which small models do well, instead of a new guess. Spec 20 §10.5 governs one case that is NOT a correction: an unknown atom at the link on a record whose kind is ontological. That refusal says "the vocabulary has no atom for X; propose the predicate and its host contract", and no nearest rule is attached, because the nearest rule would invite a pack around a hole.
 
 ## 4. Layer 3: skills as sections
 
-**Where.** pi.sh's `--skill` directories (skills/metis-loop/SKILL.md, 5 headings; patterns/1–8 and CHECKS.md). The listing costs 477 tokens on the first call; no model has read a body (F4).
+**Where.** pi.sh's `--skill` directories (the Claude Code seat's metis-loop SKILL.md, 5 headings when measured, now metis-agent plugin/skills/metis-loop; patterns/1–8 and CHECKS.md). The listing costs 477 tokens on the first call; no model has read a body (F4).
 
 **Change, after F4.** A `skill_section` tool that returns ONE section by heading or by pattern number, and the SKILL.md listing names the sections. The model asks for "the cycle" or "pattern 2 rules" and gets about 1 KB instead of 7. On a 16 GB card with 32k of context the saving is attention more than tokens, which is why this layer is last: a model that has layers 1 and 2 needs the skills only for the cycle's order.
 
